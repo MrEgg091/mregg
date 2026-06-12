@@ -1,0 +1,614 @@
+/* ============================================================
+   THUNDER.CSS — MR.EGG Portfolio
+   Stylesheet for Thunder drone project page (Thunder.html)
+   Matches index.html theme exactly
+   ============================================================ */
+
+/* --- RESET & BASE --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* --- CSS VARIABLES (same as index) --- */
+:root {
+  --fg: #e8e4d9;
+  --muted: #7a7668;
+  --accent: #c8f03c;
+  --accent2: #3cf0c8;
+  --bg: #00171f;                        /* matches index background */
+  --card: #141410;
+  --border: rgba(200,200,180,0.12);
+}
+
+/* --- BODY --- */
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Goldman", sans-serif;
+  font-weight: 700;
+  min-height: 100vh;
+  cursor: crosshair;
+}
+
+/* --- CURSOR DOT --- */
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* ============================================================
+   NAV — identical to index
+   ============================================================ */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2.5rem;
+  border-bottom: 0.5px solid rgba(200, 200, 180, 0.35);
+  position: sticky;
+  top: 0;
+  background: rgba(0,23,31,0.92);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  transition: top 0.3s ease;           /* for hide/show on scroll */
+}
+
+.nav-logo {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav-name {
+  font-size: 10px;
+  font-weight: 400;
+  color: #e8e4d9;
+  letter-spacing: 0.1em;
+}
+
+/* Right side of nav: back button + links */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* "← Back to projects" link */
+.back-btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.back-btn:hover { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--fg); }
+
+/* ============================================================
+   HERO — breadcrumb + title + drone SVG
+   ============================================================ */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2.5rem 0;
+}
+
+/* "Home / Projects / Thunder" path */
+.breadcrumb {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb span { color: var(--accent); }  /* the "/" separators */
+
+/* Two-column hero: left = text, right = drone SVG */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding-bottom: 3rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+/* "01 / 04 — Electronics" label */
+.proj-index {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.25em;
+  margin-bottom: 1rem;
+}
+
+/* Big THUNDER heading */
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-bottom: 0.5rem;
+}
+
+/* Green part of heading */
+.hero h1 span { color: var(--accent); }
+
+/* "DIY FPV Drone — Built 2025" subtitle */
+.hero-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+/* Short description paragraph */
+.hero-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+/* Tag pills */
+.proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  border: 0.5px solid rgba(200,240,60,0.35);
+  padding: 3px 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Teal variant tag (e.g. "Completed") */
+.tag.teal {
+  color: var(--accent2);
+  border-color: rgba(60,240,200,0.35);
+}
+
+/* Right side: floating drone SVG */
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+/* Drone floats up and down */
+.drone-svg {
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 24px rgba(200,240,60,0.3));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+/* ============================================================
+   STAT ROW
+   4 numbers across the full width below hero
+   ============================================================ */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 0.5px solid var(--border);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.stat-cell {
+  padding: 1.5rem 2.5rem;
+  border-right: 0.5px solid var(--border);
+}
+
+.stat-cell:last-child { border-right: none; }
+
+/* Big number */
+.stat-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--fg);
+  display: block;
+}
+
+/* Small label below number */
+.stat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ============================================================
+   MAIN CONTENT GRID
+   Left: story/timeline. Right: specs sidebar
+   ============================================================ */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-bottom: 0.5px solid var(--border);
+}
+
+/* ---- LEFT: Main story content ---- */
+.main-content {
+  padding: 3rem 3rem 3rem 2.5rem;
+  border-right: 0.5px solid var(--border);
+}
+
+/* Section headers e.g. "The story ————" */
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent2);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+
+/* Body paragraphs */
+.body-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 2.0;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+/* Highlighted text in body */
+.body-text strong { color: var(--fg); font-weight: 400; }
+
+/* Green left-border callout block */
+.highlight-block {
+  border-left: 2px solid var(--accent);
+  padding: 1rem 1.5rem;
+  margin: 2rem 0;
+  background: rgba(200,240,60,0.03);
+}
+
+.highlight-block p {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+.highlight-block p strong { color: var(--accent); font-weight: 400; }
+
+/* ---- TIMELINE ---- */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 1.5rem 0 2.5rem;
+}
+
+/* Single timeline entry: date | dot | content */
+.tl-item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 0.5px solid var(--border);
+  position: relative;
+}
+
+.tl-item:last-child { border-bottom: none; }
+
+/* Date text on the left */
+.tl-date {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  padding-top: 2px;
+  font-weight: 400;
+}
+
+/* Green dot between date and content */
+.tl-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: absolute;
+  left: 84px;
+  top: 1.6rem;
+}
+
+.tl-content h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+
+.tl-content p {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* ---- LESSONS GRID ---- */
+/* 2x2 grid of "what I learned" cards */
+.lessons-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin: 1.5rem 0;
+}
+
+.lesson-card {
+  background: var(--card);
+  padding: 1.25rem 1.5rem;
+}
+
+.lesson-card h4 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.lesson-card p {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* ---- RIGHT: Sidebar ---- */
+.sidebar { padding: 2.5rem 2rem; }
+
+.sidebar-section { margin-bottom: 2.5rem; }
+
+/* Sidebar section headers */
+.sidebar-section h3 {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent2);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* Spec key-value rows */
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.spec-row:last-child { border-bottom: none; }
+
+.spec-key {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.spec-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--fg);
+  text-align: right;
+  font-weight: 400;
+}
+
+/* Pulsing "Flying — V2" badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  border: 0.5px solid rgba(200,240,60,0.4);
+  padding: 5px 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The pulsing green dot inside the badge */
+.status-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* "Next project" card at bottom of sidebar */
+.next-proj {
+  border: 0.5px solid var(--border);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  text-decoration: none;
+  display: block;
+}
+
+.next-proj:hover {
+  border-color: rgba(200,240,60,0.4);
+  background: rgba(200,240,60,0.03);
+}
+
+.next-proj-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.next-proj-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.next-proj-arrow {
+  font-size: 16px;
+  color: var(--accent);
+  float: right;
+  margin-top: -20px;
+}
+
+/* ============================================================
+   FOOTER — identical to index
+   ============================================================ */
+footer {
+  padding: 2rem 2.5rem;
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+footer span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+.footer-links a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--accent); }
+
+/* ============================================================
+   MOBILE — screens under 768px
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* Nav: tighter, hide back button text if needed */
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .back-btn { display: none; }        /* too cramped on mobile */
+
+  /* Hero: stack columns */
+  .hero { padding: 2rem 1.5rem 0; }
+  .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+  /* Hide the drone SVG on mobile to save space */
+  .hero-visual { display: none; }
+
+  /* Stat row: 2 columns instead of 4 */
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .stat-cell {
+    border-right: none;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  /* Content: stack main + sidebar vertically */
+  .content-grid { grid-template-columns: 1fr; }
+  .main-content {
+    border-right: none;
+    padding: 2rem 1.5rem;
+  }
+  .sidebar { padding: 2rem 1.5rem; }
+
+  /* Lessons: single column */
+  .lessons-grid { grid-template-columns: 1fr; }
+
+  /* Footer: stack and center */
+  footer {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .footer-links { justify-content: center; }
+
+}

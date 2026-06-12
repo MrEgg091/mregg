@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thunder — DIY FPV Drone</title>
+  <link rel="icon" href="../icon.png">
+
+  <!-- Fonts: Goldman (matches index) + Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Thunder page styles -->
+  <link rel="stylesheet" href="Thunder.css">
+</head>
+<body>
+
+  <!-- Cursor dot — follows mouse via JS at bottom -->
+  <div class="cursor-dot" id="dot"></div>
+
+  <!-- ======================================================
+       NAV
+       ====================================================== -->
+  <nav id="navbar">
+    <a href="../index.html" class="nav-logo">
+      MR.EGG <span class="nav-name">/ Mahdin</span>
+    </a>
+    <div class="nav-right">
+      <a href="../index.html" class="back-btn">← Back to projects</a>
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ======================================================
+       HERO
+       Breadcrumb + big title + floating drone SVG
+       ====================================================== -->
+  <div class="hero">
+
+    <!-- Path: Home / Projects / Thunder -->
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>/</span>
+      Projects
+      <span>/</span>
+      Thunder
+    </div>
+
+    <!-- Two columns: left = text, right = drone -->
+    <div class="hero-grid">
+
+      <div class="hero-meta">
+        <div class="proj-index">01 / 04 — Electronics</div>
+        <h1>THUN<span>DER</span></h1>
+        <div class="hero-subtitle">DIY FPV Drone — Built 2025</div>
+
+        <!-- ADD YOUR 2-3 sentence intro here -->
+        <p class="hero-desc">
+         
+        </p>
+
+        <div class="proj-tags">
+          <span class="tag">Electronics</span>
+          <span class="tag">EMI Shielding</span>
+          <span class="tag">Flysky FS-i6</span>
+          <span class="tag">FPV</span>
+          <span class="tag teal">Completed</span>
+        </div>
+      </div>
+
+      <!-- Floating drone SVG (hidden on mobile) -->
+      <div class="hero-visual">
+        <svg width="240" height="240" viewBox="0 0 240 240"
+             xmlns="http://www.w3.org/2000/svg" class="drone-svg">
+          <rect x="105" y="105" width="30" height="30" rx="4" fill="#c8f03c" opacity="0.95"/>
+          <rect x="113" y="113" width="14" height="14" rx="2" fill="#00171f"/>
+          <line x1="105" y1="105" x2="50" y2="50" stroke="#7a7668" stroke-width="2"/>
+          <line x1="135" y1="105" x2="190" y2="50" stroke="#7a7668" stroke-width="2"/>
+          <line x1="105" y1="135" x2="50" y2="190" stroke="#7a7668" stroke-width="2"/>
+          <line x1="135" y1="135" x2="190" y2="190" stroke="#7a7668" stroke-width="2"/>
+          <circle cx="44" cy="44" r="22" fill="none" stroke="#c8f03c" stroke-width="2" opacity="0.8"/>
+          <circle cx="196" cy="44" r="22" fill="none" stroke="#c8f03c" stroke-width="2" opacity="0.8"/>
+          <circle cx="44" cy="196" r="22" fill="none" stroke="#c8f03c" stroke-width="2" opacity="0.8"/>
+          <circle cx="196" cy="196" r="22" fill="none" stroke="#c8f03c" stroke-width="2" opacity="0.8"/>
+          <line x1="24" y1="44" x2="64" y2="44" stroke="#3cf0c8" stroke-width="1.5" opacity="0.7"/>
+          <line x1="176" y1="44" x2="216" y2="44" stroke="#3cf0c8" stroke-width="1.5" opacity="0.7"/>
+          <line x1="24" y1="196" x2="64" y2="196" stroke="#3cf0c8" stroke-width="1.5" opacity="0.7"/>
+          <line x1="176" y1="196" x2="216" y2="196" stroke="#3cf0c8" stroke-width="1.5" opacity="0.7"/>
+          <circle cx="44" cy="44" r="6" fill="#c8f03c" opacity="0.7"/>
+          <circle cx="196" cy="44" r="6" fill="#c8f03c" opacity="0.7"/>
+          <circle cx="44" cy="196" r="6" fill="#c8f03c" opacity="0.7"/>
+          <circle cx="196" cy="196" r="6" fill="#c8f03c" opacity="0.7"/>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================
+       STAT ROW
+       4 quick numbers about the project
+       ====================================================== -->
+  <div class="stat-row">
+    <div class="stat-cell">
+      <span class="stat-num"><!-- ADD e.g. ~3mo --></span>
+      <span class="stat-label">Build time</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">1x</span>
+      <span class="stat-label">Major crash</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">2.4</span>
+      <span class="stat-label">GHz signal</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">V2</span>
+      <span class="stat-label">Current build</span>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       MAIN CONTENT + SIDEBAR
+       ====================================================== -->
+  <div class="content-grid">
+
+    <!-- ---- LEFT: Story, timeline, lessons ---- -->
+    <div class="main-content">
+
+      <div class="section-label">The story</div>
+      <!-- ADD your full story here -->
+      <p class="body-text">
+       
+        <br><br>
+      
+
+      <!-- The main problem you hit -->
+      <div class="highlight-block">
+        <p><strong>The problem:</strong> </p>
+      </div>
+
+      <div class="section-label">How I fixed it</div>
+      <!-- ADD your fix/solution here -->
+      <p class="body-text">
+       
+
+      <div class="section-label">Build timeline</div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date"><!-- e.g. Jan 2025 --></div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Research & parts</h4>
+            <p><!-- What you researched, what parts you ordered --></p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><!-- date --></div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>First build — V1</h4>
+            <p><!-- How the first build went --></p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><!-- date --></div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>The crash</h4>
+            <p><!-- What happened, what you discovered --></p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><!-- date --></div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Rebuild — V2</h4>
+            <p><!-- What you changed and fixed --></p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Now</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Current status</h4>
+            <p><!-- Where things are now --></p>
+          </div>
+        </div>
+
+      </div><!-- end timeline -->
+
+      <div class="section-label">What I learned</div>
+      <!-- 4 lesson cards in a 2x2 grid -->
+      <div class="lessons-grid">
+        <div class="lesson-card">
+          <h4><!-- Lesson 1 title --></h4>
+          <p><!-- What you learned --></p>
+        </div>
+        <div class="lesson-card">
+          <h4><!-- Lesson 2 title --></h4>
+          <p><!-- What you learned --></p>
+        </div>
+        <div class="lesson-card">
+          <h4><!-- Lesson 3 title --></h4>
+          <p><!-- What you learned --></p>
+        </div>
+        <div class="lesson-card">
+          <h4><!-- Lesson 4 title --></h4>
+          <p><!-- What you learned --></p>
+        </div>
+      </div>
+
+    </div><!-- end main-content -->
+
+    <!-- ---- RIGHT: Sidebar ---- -->
+    <div class="sidebar">
+
+      <!-- Current status with pulsing dot -->
+      <div class="sidebar-section">
+        <h3>Status</h3>
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          Flying — V2
+        </div>
+      </div>
+
+      <!-- Technical specs -->
+      <div class="sidebar-section">
+        <h3>Specs</h3>
+        <div class="spec-row">
+          <span class="spec-key">Controller</span>
+          <span class="spec-val">Flysky FS-i6</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Signal</span>
+          <span class="spec-val">2.4 GHz</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Motors</span>
+          <span class="spec-val"><!-- ADD --></span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">ESCs</span>
+          <span class="spec-val"><!-- ADD --></span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Frame</span>
+          <span class="spec-val"><!-- ADD --></span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">FC</span>
+          <span class="spec-val"><!-- ADD --></span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Build</span>
+          <span class="spec-val">V2 (rebuilt)</span>
+        </div>
+      </div>
+
+      <!-- Skills tags -->
+      <div class="sidebar-section">
+        <h3>Skills used</h3>
+        <div class="proj-tags">
+          <span class="tag">Soldering</span>
+          <span class="tag">EMI theory</span>
+          <span class="tag">Betaflight</span>
+          <span class="tag">PID tuning</span>
+          <span class="tag">RC systems</span>
+        </div>
+      </div>
+
+      <!-- Link to next project -->
+      <div class="sidebar-section">
+        <h3>Next project</h3>
+        <a href="#" class="next-proj">
+          <div class="next-proj-label">02 / 04</div>
+          <div class="next-proj-title">Arduino Sim Wheel</div>
+          <div class="next-proj-arrow">↗</div>
+        </a>
+      </div>
+
+    </div><!-- end sidebar -->
+
+  </div><!-- end content-grid -->
+
+  <!-- ======================================================
+       FOOTER — same as index
+       ====================================================== -->
+  <footer>
+    <span>© 2026 — MR.EGG</span>
+    <div class="footer-links">
+      <a href="https://github.com/MrEgg091">GitHub</a>
+      <a href="https://hackerone.com/mregg7209">HackerOne</a>
+      <a href="mailto:mregg729@gmail.com">Email</a>
+      <a href="https://x.com/MREGG825836">Twitter</a>
+      <a href="https://share.upscrolled.com/en/user/02cf0b20-f77a-4fd9-a0c9-ebe9ae3270c1/">UpScrolled</a>
+    </div>
+  </footer>
+
+  <!-- ======================================================
+       JAVASCRIPT
+       1. Cursor dot follows mouse
+       2. Nav hides on scroll down, reappears on scroll up
+       ====================================================== -->
+  <script>
+    // Cursor dot
+    const dot = document.getElementById('dot');
+    document.addEventListener('mousemove', e => {
+      dot.style.left = e.clientX + 'px';
+      dot.style.top  = e.clientY + 'px';
+    });
+
+    // Nav hide/show on scroll
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      if (current > lastScroll && current > 80) {
+        // scrolling DOWN past 80px — hide nav
+        document.getElementById('navbar').style.top = '-100px';
+      } else {
+        // scrolling UP — show nav
+        document.getElementById('navbar').style.top = '0';
+      }
+      lastScroll = current;
+    });
+  </script>
+
+</body>
+</html>

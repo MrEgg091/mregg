@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>MrEgg</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="index.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MR.EGG — Bangladeshi student exploring web dev, cybersecurity, and electronics.">
+
+  <!-- Google Fonts: Goldman + Share Tech Mono (was missing!) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Share+Tech+Mono&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Cursor dot -->
+  <div class="cursor-dot" id="dot"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      MR.EGG <span class="nav-name">/ Mahdin</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="mailto:mregg729@gmail.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Portfolio · 2026</div>
+      <h1>Student.<br>Web Dev.<br><span class="typing-text"></span><span class="cursor-blink">_</span></h1>
+      <p class="hero-desc">Welcome, Traveler. I'm a student from Bangladesh exploring tech —
+        web dev, cybersecurity, electronics, and whatever else seems interesting.
+        This is a collection of my work and experiments.</p>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Live Project</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">From</span>
+          <span class="stat-num">BD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL HINT -->
+  <div class="scroll-hint">Projects below</div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Selected Work</div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 01: Web App Showcase — LIVE, links to Websites.html -->
+      <a class="card-link" href="Websites.html">
+        <div class="project-card">
+          <div class="proj-visual">
+            <div class="proj-placeholder">
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="120" height="120">
+                <rect x="25" y="30" width="70" height="60" rx="3" fill="none" stroke="#7a7668" stroke-width="1.5"/>
+                <line x1="25" y1="48" x2="95" y2="48" stroke="#7a7668" stroke-width="1"/>
+                <circle cx="34" cy="39" r="2.5" fill="#3cf0c8"/>
+                <circle cx="44" cy="39" r="2.5" fill="#7a7668"/>
+                <circle cx="54" cy="39" r="2.5" fill="#7a7668"/>
+                <polyline points="40,65 55,75 40,85" fill="none" stroke="#c8f03c" stroke-width="1.5"/>
+                <line x1="60" y1="85" x2="75" y2="85" stroke="#c8f03c" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-num">01 / ARCHIVE</div>
+            <div class="proj-title">Web App Showcase</div>
+            <p class="proj-desc">A collection of live websites, dashboard tools, and frontend templates built from scratch.</p>
+            <div class="proj-tags">
+              <span class="tag">Web Dev</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Deployments</span>
+            </div>
+            <div class="proj-arrow">↗</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT 02: Bug Bounty Path — NO link, coming soon -->
+      <div class="project-card no-link">
+        <div class="proj-visual">
+          <div class="proj-placeholder">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="120" height="120">
+              <rect x="38" y="55" width="44" height="35" rx="5" fill="none" stroke="#7a7668" stroke-width="1.5"/>
+              <path d="M48 55 V42 Q60 30 72 42 V55" fill="none" stroke="#c8f03c" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="60" cy="70" r="5" fill="none" stroke="#3cf0c8" stroke-width="1.5"/>
+              <line x1="60" y1="75" x2="60" y2="82" stroke="#3cf0c8" stroke-width="1.5"/>
+              <circle cx="60" cy="22" r="2" fill="#c8f03c" opacity="0.9"/>
+              <circle cx="74" cy="26" r="1.5" fill="#c8f03c" opacity="0.6"/>
+              <circle cx="46" cy="26" r="1.5" fill="#c8f03c" opacity="0.6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="proj-info">
+          <div class="proj-num">02 / SOON</div>
+          <div class="proj-title">Bug Bounty Path</div>
+          <p class="proj-desc">Something's being cooked. Web app pentesting, OSINT, CVE research. Check back when the lock opens.</p>
+          <div class="proj-tags">
+            <span class="tag">Kali Linux</span>
+            <span class="tag">OSINT</span>
+            <span class="tag">HackerOne</span>
+          </div>
+          <span class="coming-soon-badge">Coming Soon</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip" id="about">
+    <div class="about-block">
+      <h3>Skills</h3>
+      <p>HTML · CSS · JS · Node.js (learning) · Kali Linux · Arduino</p>
+    </div>
+    <div class="about-block">
+      <h3>Interests</h3>
+      <p>Cybersecurity · Geopolitics · Military tech · Electronics · Language learning</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 — MR.EGG</span>
+    <div class="footer-links">
+      <a href="https://github.com/MrEgg091" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://hackerone.com/mregg7209" target="_blank" rel="noopener">HackerOne</a>
+      <a href="mailto:mregg729@gmail.com">Email</a>
+      <a href="https://x.com/MREGG825836" target="_blank" rel="noopener">Twitter</a>
+      <a href="https://share.upscrolled.com/en/user/02cf0b20-f77a-4fd9-a0c9-ebe9ae3270c1/" target="_blank" rel="noopener">UpScrolled</a>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor dot
+    const dot = document.getElementById('dot');
+    document.addEventListener('mousemove', e => {
+      dot.style.left = e.clientX + 'px';
+      dot.style.top  = e.clientY + 'px';
+    });
+
+    // Nav hide/show on scroll
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      document.querySelector('nav').style.top = (current > lastScroll && current > 80) ? '-100px' : '0';
+      lastScroll = current;
+    });
+
+    // Typing animation for hero h1 third line
+    const words = ['Loading...', 'Hacking.', 'Building.', 'Exploring.'];
+    let wi = 0, ci = 0, deleting = false;
+    const el = document.querySelector('.typing-text');
+    function type() {
+      const word = words[wi];
+      if (!deleting) {
+        el.textContent = word.slice(0, ++ci);
+        if (ci === word.length) { deleting = true; setTimeout(type, 1400); return; }
+      } else {
+        el.textContent = word.slice(0, --ci);
+        if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+      }
+      setTimeout(type, deleting ? 55 : 90);
+    }
+    type();
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+
+</body>
+</html>
